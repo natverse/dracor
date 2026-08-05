@@ -37,13 +37,13 @@ Note that the Draco library returns 0-based indices for the faces
   to a file on disk (which will be read with \code{\link{readBin}}.
 }
 \examples{
-\donttest{
+\dontrun{
 # fetch test data
 # originally downloaded from:
-carurl='https://github.com/google/draco/blob/master/testdata/car.drc?raw=true'
-\dontrun{
+carurl='https://raw.githubusercontent.com/google/draco/main/testdata/car.drc'
 car.m=draco_decode(carurl)
 }
+\donttest{
 # use cached version in package for example
 car.m=draco_decode(system.file('draco/car.drc', package = 'dracor'))
 str(car.m)

@@ -1,3 +1,7 @@
+# dracor 0.2.7
+
+* Update the remote Draco test-data URL to use GitHub's raw file endpoint.
+
 # dracor 0.2.6
 
 * fix C++ 17 warning due to deprecation of std::iterator

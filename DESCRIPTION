@@ -1,8 +1,8 @@
 Package: dracor
 Type: Package
 Title: Decode Draco Format 3D Mesh Data
-Version: 0.2.6
-Date: 2023-01-11
+Version: 0.2.7
+Date: 2026-08-05
 Authors@R: c(
     person("Gregory", "Jefferis", 
     email="jefferis@gmail.com", 
@@ -25,6 +25,6 @@ Suggests:
     covr
 URL: https://github.com/natverse/dracor, https://github.com/google/draco
 BugReports: https://github.com/natverse/dracor/issues
-RoxygenNote: 7.2.3
 Encoding: UTF-8
 Language: en-GB
+Config/roxygen2/version: 8.1.0

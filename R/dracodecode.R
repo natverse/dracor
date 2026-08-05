@@ -26,13 +26,13 @@
 #' @importFrom utils download.file
 #'
 #' @examples
-#' \donttest{
+#' \dontrun{
 #' # fetch test data
 #' # originally downloaded from:
-#' carurl='https://github.com/google/draco/blob/master/testdata/car.drc?raw=true'
-#' \dontrun{
+#' carurl='https://raw.githubusercontent.com/google/draco/main/testdata/car.drc'
 #' car.m=draco_decode(carurl)
 #' }
+#' \donttest{
 #' # use cached version in package for example
 #' car.m=draco_decode(system.file('draco/car.drc', package = 'dracor'))
 #' str(car.m)

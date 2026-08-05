@@ -20,7 +20,7 @@ test_that("decoding works", {
 
 test_that("decoding URL works", {
   skip_if_offline()
-  carurl='https://github.com/google/draco/blob/master/testdata/car.drc?raw=true'
+  carurl='https://raw.githubusercontent.com/google/draco/main/testdata/car.drc'
   expect_is(car <- draco_decode(carurl, quiet=TRUE),'mesh3d')
 })
 

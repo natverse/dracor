@@ -1,16 +1,15 @@
 ## Test environments
 
-* local R installation, R 4.2.2 macosx
-* github actions R 4.2.2 on ubuntu
+* local macOS install, R-4.6.1
 * Winbuilder r-devel
 
-https://win-builder.r-project.org/58fufCiIljMn/00check.log
+https://win-builder.r-project.org/mG627cM49vYL
 
 ## Notes
 
 This update
 
-* fixes warnings with C++17 noted by BDR due to deprecation of std::iterator
+* fixes a moved URL used in examples and tests
 
 ## R CMD check results
 
