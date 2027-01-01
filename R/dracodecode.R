@@ -23,7 +23,7 @@
 #'   to a file on disk (which will be read with \code{\link{readBin}}.
 #'
 #' @export
-#' @importFrom utils download.file
+#' @importFrom utils download.file modifyList
 #'
 #' @examples
 #' \dontrun{
@@ -58,7 +58,9 @@ draco_decode <- function(data, mesh3d=TRUE, ...) {
     if(isTRUE(grepl("^http[s]{0,1}://", path))) {
       # looks like a URL. Let's download
       tf=tempfile(fileext = '.drc')
-      tryCatch(download.file(path, destfile = tf, ...),
+      # binary mode is essential on Windows, but let the user override
+      dlargs=modifyList(list(mode="wb"), list(...))
+      tryCatch(do.call(download.file, c(list(path, destfile = tf), dlargs)),
                error=function(e) stop("Unable to download data from: ", path))
       path=tf
       on.exit(unlink(tf))

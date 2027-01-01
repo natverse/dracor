@@ -26,6 +26,7 @@ test_that("decoding URL works", {
   skip_if_offline()
   carurl='https://raw.githubusercontent.com/google/draco/main/testdata/car.drc'
   expect_is(car <- draco_decode(carurl, quiet=TRUE),'mesh3d')
+  expect_equal(draco_decode(carurl, quiet=TRUE, mode="wb"), car)
 })
 
 # (base) Gregs-MBP-2:build jefferis$ ./draco_encoder -i /Users/jefferis/dev/R/dracor/tests/testthat/testdata/mesh.ply -o /Users/jefferis/dev/R/dracor/tests/testthat/testdata/mesh.ply.draco

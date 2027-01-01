@@ -2,6 +2,7 @@
 
 * Fix `draco_decode()` example that failed when run with `--run-donttest`.
 * `draco_decode()` now gives an informative error when a file cannot be read.
+* Fix `draco_decode()` for URLs on Windows by downloading in binary mode.
 * Force native routines to be called via registered symbols (fixes R-devel check
   NOTE).
 
