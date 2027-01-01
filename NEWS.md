@@ -1,6 +1,7 @@
 # dracor (development version)
 
 * Fix `draco_decode()` example that failed when run with `--run-donttest`.
+* `draco_decode()` now gives an informative error when a file cannot be read.
 
 # dracor 0.2.7
 

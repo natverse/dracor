@@ -64,10 +64,8 @@ draco_decode <- function(data, mesh3d=TRUE, ...) {
       on.exit(unlink(tf))
     }
     # let's read the file from disk
-    tryCatch({
-      data=readBin(path, what = raw(), n = file.info(path)$size)
-      error=function(e) stop("Unable to read raw data from file: ", path)
-    })
+    data=tryCatch(readBin(path, what = raw(), n = file.info(path)$size),
+                  error=function(e) stop("Unable to read raw data from file: ", path))
   }
   if(!is.raw(data))
     stop("The `data` argument should contain `raw` bytes!")
