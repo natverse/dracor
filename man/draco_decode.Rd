@@ -45,7 +45,8 @@ car.m=draco_decode(carurl)
 }
 \donttest{
 # use cached version in package for example
-car.m=draco_decode(system.file('draco/car.drc', package = 'dracor'))
+carfile=system.file('draco/car.drc', package = 'dracor')
+car.m=draco_decode(carfile)
 str(car.m)
 
 ## show the result
@@ -53,7 +54,7 @@ if(requireNamespace("rgl", quietly=TRUE)) {
 rgl::shade3d(car.m, col='red')
 
 ## demonstrate conversion of raw form to rgl::mesh3d object
-car.raw=draco_decode(carurl, mesh3d=FALSE)
+car.raw=draco_decode(carfile, mesh3d=FALSE)
 str(car.raw)
 car.m2 = rgl::tmesh3d(
   vertices = car.raw$points,
