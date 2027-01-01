@@ -1,7 +1,7 @@
 Package: dracor
 Type: Package
 Title: Decode Draco Format 3D Mesh Data
-Version: 0.2.7
+Version: 0.2.7.9000
 Authors@R: c(
     person("Gregory", "Jefferis", 
     email="jefferis@gmail.com", 

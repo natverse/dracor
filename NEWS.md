@@ -1,3 +1,7 @@
+# dracor (development version)
+
+* Fix `draco_decode()` example that failed when run with `--run-donttest`.
+
 # dracor 0.2.7
 
 * Update the remote Draco test-data URL to use GitHub's raw file endpoint.
