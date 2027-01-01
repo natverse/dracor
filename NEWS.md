@@ -1,3 +1,15 @@
+# dracor (development version)
+
+* Fix `draco_decode()` example that failed when run with `--run-donttest`.
+* `draco_decode()` now gives an informative error when a file cannot be read.
+* Fix `draco_decode()` for URLs on Windows by downloading in binary mode.
+* Force native routines to be called via registered symbols (fixes R-devel check
+  NOTE).
+
+# dracor 0.2.7
+
+* Update the remote Draco test-data URL to use GitHub's raw file endpoint.
+
 # dracor 0.2.6
 
 * fix C++ 17 warning due to deprecation of std::iterator

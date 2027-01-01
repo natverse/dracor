@@ -16,12 +16,17 @@ test_that("decoding works", {
   # writeBin(trunc, 'mesh.draco.truncated')
   expect_error(draco_decode('testdata/mesh.draco.truncated'),
                "Unable to decode triangular mesh")
+
+  # error when file can't be read
+  expect_error(suppressWarnings(draco_decode(tempfile(fileext = '.drc'))),
+               "Unable to read raw data from file")
 })
 
 test_that("decoding URL works", {
   skip_if_offline()
-  carurl='https://github.com/google/draco/blob/master/testdata/car.drc?raw=true'
+  carurl='https://raw.githubusercontent.com/google/draco/main/testdata/car.drc'
   expect_is(car <- draco_decode(carurl, quiet=TRUE),'mesh3d')
+  expect_equal(draco_decode(carurl, quiet=TRUE, mode="wb"), car)
 })
 
 # (base) Gregs-MBP-2:build jefferis$ ./draco_encoder -i /Users/jefferis/dev/R/dracor/tests/testthat/testdata/mesh.ply -o /Users/jefferis/dev/R/dracor/tests/testthat/testdata/mesh.ply.draco

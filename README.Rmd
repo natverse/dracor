@@ -56,7 +56,7 @@ This is a basic example using a sample from the draco repository
 ```{r}
 library(dracor)
 # get sample file from draco repository
-carurl='https://github.com/google/draco/blob/master/testdata/car.drc?raw=true'
+carurl='https://raw.githubusercontent.com/google/draco/main/testdata/car.drc'
 car.m3d=dracor::draco_decode(carurl)
 str(car.m3d)
 ```

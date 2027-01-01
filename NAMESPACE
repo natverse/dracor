@@ -2,5 +2,8 @@
 
 export(draco_decode)
 import(Rcpp)
-importFrom(utils,download.file)
+importFrom(utils,
+  download.file,
+  modifyList
+)
 useDynLib(dracor, .registration=TRUE)

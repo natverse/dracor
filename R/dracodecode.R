@@ -23,18 +23,19 @@
 #'   to a file on disk (which will be read with \code{\link{readBin}}.
 #'
 #' @export
-#' @importFrom utils download.file
+#' @importFrom utils download.file modifyList
 #'
 #' @examples
-#' \donttest{
+#' \dontrun{
 #' # fetch test data
 #' # originally downloaded from:
-#' carurl='https://github.com/google/draco/blob/master/testdata/car.drc?raw=true'
-#' \dontrun{
+#' carurl='https://raw.githubusercontent.com/google/draco/main/testdata/car.drc'
 #' car.m=draco_decode(carurl)
 #' }
+#' \donttest{
 #' # use cached version in package for example
-#' car.m=draco_decode(system.file('draco/car.drc', package = 'dracor'))
+#' carfile=system.file('draco/car.drc', package = 'dracor')
+#' car.m=draco_decode(carfile)
 #' str(car.m)
 #'
 #' ## show the result
@@ -42,7 +43,7 @@
 #' rgl::shade3d(car.m, col='red')
 #'
 #' ## demonstrate conversion of raw form to rgl::mesh3d object
-#' car.raw=draco_decode(carurl, mesh3d=FALSE)
+#' car.raw=draco_decode(carfile, mesh3d=FALSE)
 #' str(car.raw)
 #' car.m2 = rgl::tmesh3d(
 #'   vertices = car.raw$points,
@@ -57,16 +58,16 @@ draco_decode <- function(data, mesh3d=TRUE, ...) {
     if(isTRUE(grepl("^http[s]{0,1}://", path))) {
       # looks like a URL. Let's download
       tf=tempfile(fileext = '.drc')
-      tryCatch(download.file(path, destfile = tf, ...),
+      # binary mode is essential on Windows, but let the user override
+      dlargs=modifyList(list(mode="wb"), list(...))
+      tryCatch(do.call(download.file, c(list(path, destfile = tf), dlargs)),
                error=function(e) stop("Unable to download data from: ", path))
       path=tf
       on.exit(unlink(tf))
     }
     # let's read the file from disk
-    tryCatch({
-      data=readBin(path, what = raw(), n = file.info(path)$size)
-      error=function(e) stop("Unable to read raw data from file: ", path)
-    })
+    data=tryCatch(readBin(path, what = raw(), n = file.info(path)$size),
+                  error=function(e) stop("Unable to read raw data from file: ", path))
   }
   if(!is.raw(data))
     stop("The `data` argument should contain `raw` bytes!")
